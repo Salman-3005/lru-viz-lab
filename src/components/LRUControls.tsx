@@ -81,11 +81,21 @@ export const LRUControls = ({ capacity, onGet, onPut, onClear, onCapacityChange 
             ))}
           </div>
           <div className="flex gap-2">
-            <Button onClick={handleCapacitySubmit} variant="outline" size="sm" className="flex-1">
+            <Button 
+              onClick={handleCapacitySubmit} 
+              variant="outline" 
+              size="sm" 
+              className="flex-1 bg-green-500/10 hover:bg-green-500/20 border-green-500/30 text-green-600 hover:text-green-700 transition-all duration-300 hover:scale-105"
+            >
               Submit Capacity
             </Button>
-            <Button onClick={handleCapacityClear} variant="ghost" size="sm" className="flex-1">
-              Clear to 3
+            <Button 
+              onClick={handleCapacityClear} 
+              variant="outline" 
+              size="sm" 
+              className="flex-1 bg-red-500/10 hover:bg-red-500/20 border-red-500/30 text-red-600 hover:text-red-700 transition-all duration-300 hover:scale-105"
+            >
+              Clear
             </Button>
           </div>
         </div>
