@@ -18,6 +18,7 @@ export const LRUControls = ({ capacity, onGet, onPut, onClear, onCapacityChange 
   const [getKey, setGetKey] = useState('');
   const [putKey, setPutKey] = useState('');
   const [putValue, setPutValue] = useState('');
+  const [selectedCapacity, setSelectedCapacity] = useState(capacity);
 
   const handleGet = () => {
     const key = parseInt(getKey);
@@ -43,6 +44,15 @@ export const LRUControls = ({ capacity, onGet, onPut, onClear, onCapacityChange 
     }
   };
 
+  const handleCapacitySubmit = () => {
+    onCapacityChange(selectedCapacity);
+  };
+
+  const handleCapacityClear = () => {
+    setSelectedCapacity(3);
+    onCapacityChange(3);
+  };
+
   return (
     <Card className="w-full">
       <CardHeader>
@@ -55,17 +65,26 @@ export const LRUControls = ({ capacity, onGet, onPut, onClear, onCapacityChange 
         {/* Capacity Control */}
         <div className="space-y-3">
           <Label className="text-sm font-medium">Cache Capacity: {capacity}</Label>
-          <Slider
-            value={[capacity]}
-            onValueChange={(value) => onCapacityChange(value[0])}
-            max={10}
-            min={1}
-            step={1}
-            className="w-full"
-          />
-          <div className="flex justify-between text-xs text-muted-foreground">
-            <span>1</span>
-            <span>10</span>
+          <div className="grid grid-cols-5 gap-2">
+            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((value) => (
+              <label key={value} className="flex items-center space-x-1 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={capacity === value}
+                  onChange={() => setSelectedCapacity(value)}
+                  className="w-4 h-4 text-primary bg-background border-input rounded focus:ring-primary focus:ring-2"
+                />
+                <span className="text-sm">{value}</span>
+              </label>
+            ))}
+          </div>
+          <div className="flex gap-2">
+            <Button onClick={handleCapacitySubmit} variant="outline" size="sm" className="flex-1">
+              Submit Capacity
+            </Button>
+            <Button onClick={handleCapacityClear} variant="ghost" size="sm" className="flex-1">
+              Reset to 3
+            </Button>
           </div>
         </div>
 
