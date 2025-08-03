@@ -52,6 +52,14 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
+				lru: {
+					recent: 'hsl(var(--lru-node-recent))',
+					old: 'hsl(var(--lru-node-old))',
+					accessed: 'hsl(var(--lru-node-accessed))',
+					evicted: 'hsl(var(--lru-node-evicted))',
+					background: 'hsl(var(--lru-background))',
+					border: 'hsl(var(--lru-border))'
+				},
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
 					foreground: 'hsl(var(--sidebar-foreground))',
@@ -84,11 +92,56 @@ export default {
 					to: {
 						height: '0'
 					}
+				},
+				'node-highlight': {
+					'0%': {
+						transform: 'scale(1)',
+						backgroundColor: 'hsl(var(--lru-node-accessed))'
+					},
+					'50%': {
+						transform: 'scale(1.1)',
+						backgroundColor: 'hsl(var(--lru-node-accessed))'
+					},
+					'100%': {
+						transform: 'scale(1)',
+						backgroundColor: 'hsl(var(--lru-node-recent))'
+					}
+				},
+				'node-evict': {
+					'0%': {
+						transform: 'scale(1) translateX(0)',
+						opacity: '1'
+					},
+					'50%': {
+						transform: 'scale(0.8) translateX(20px)',
+						opacity: '0.5'
+					},
+					'100%': {
+						transform: 'scale(0) translateX(40px)',
+						opacity: '0'
+					}
+				},
+				'node-insert': {
+					'0%': {
+						transform: 'scale(0) translateX(-20px)',
+						opacity: '0'
+					},
+					'50%': {
+						transform: 'scale(1.1) translateX(-10px)',
+						opacity: '0.8'
+					},
+					'100%': {
+						transform: 'scale(1) translateX(0)',
+						opacity: '1'
+					}
 				}
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
-				'accordion-up': 'accordion-up 0.2s ease-out'
+				'accordion-up': 'accordion-up 0.2s ease-out',
+				'node-highlight': 'node-highlight 0.6s ease-out',
+				'node-evict': 'node-evict 0.5s ease-out forwards',
+				'node-insert': 'node-insert 0.5s ease-out'
 			}
 		}
 	},
