@@ -20,8 +20,19 @@ const Index = () => {
   } = useLRUCache(3);
 
   return (
-    <div className="min-h-screen bg-background p-4">
-      <div className="max-w-7xl mx-auto space-y-6">
+    <div className="min-h-screen relative overflow-hidden">
+      {/* Animated Background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-background via-primary/5 to-accent/10 animate-[gradient_15s_ease_infinite]"></div>
+      <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-primary/3 to-secondary/5 animate-[gradient_20s_ease_infinite] opacity-50"></div>
+      
+      {/* Floating Animation Elements */}
+      <div className="absolute top-10 left-10 w-32 h-32 bg-primary/10 rounded-full blur-xl animate-[float_6s_ease-in-out_infinite]"></div>
+      <div className="absolute top-40 right-20 w-24 h-24 bg-accent/15 rounded-full blur-lg animate-[float_8s_ease-in-out_infinite_reverse]"></div>
+      <div className="absolute bottom-20 left-1/4 w-40 h-40 bg-secondary/8 rounded-full blur-2xl animate-[float_10s_ease-in-out_infinite]"></div>
+      
+      {/* Main Content */}
+      <div className="relative z-10 p-4">
+        <div className="max-w-7xl mx-auto space-y-6">
         {/* Header */}
         <div className="text-center space-y-4">
           <div className="flex items-center justify-center gap-3">
@@ -95,6 +106,7 @@ const Index = () => {
         {/* Footer info */}
         <div className="text-center text-sm text-muted-foreground pt-8">
           <p>Built with React, TypeScript, and Tailwind CSS • Real-time algorithm visualization</p>
+        </div>
         </div>
       </div>
     </div>

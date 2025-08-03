@@ -134,6 +134,24 @@ export default {
 						transform: 'scale(1) translateX(0)',
 						opacity: '1'
 					}
+				},
+				'gradient': {
+					'0%, 100%': {
+						'background-size': '200% 200%',
+						'background-position': 'left center'
+					},
+					'50%': {
+						'background-size': '200% 200%',
+						'background-position': 'right center'
+					}
+				},
+				'float': {
+					'0%, 100%': {
+						transform: 'translateY(0px)'
+					},
+					'50%': {
+						transform: 'translateY(-20px)'
+					}
 				}
 			},
 			animation: {
@@ -141,7 +159,9 @@ export default {
 				'accordion-up': 'accordion-up 0.2s ease-out',
 				'node-highlight': 'node-highlight 0.6s ease-out',
 				'node-evict': 'node-evict 0.5s ease-out forwards',
-				'node-insert': 'node-insert 0.5s ease-out'
+				'node-insert': 'node-insert 0.5s ease-out',
+				'gradient': 'gradient 15s ease infinite',
+				'float': 'float 6s ease-in-out infinite'
 			}
 		}
 	},
