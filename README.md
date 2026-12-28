@@ -1,73 +1,67 @@
-https://lru-viz-lab.lovable.app
+# LRU Cache Visualizer
 
-## Project info
+## 📌 Project Overview
 
-**URL**: https://lovable.dev/projects/ef3dcfaf-8e20-4d1c-b7a7-6691faf9c261
+The **LRU (Least Recently Used) Cache Visualizer** demonstrates how an LRU cache works by managing data based on its usage frequency.
 
-## How can I edit this code?
+When the cache reaches its maximum capacity, the least recently used element is automatically removed to make space for new data.
 
-There are several ways of editing your application.
+## 🎯 Features
 
-**Use Lovable**
+- Implemented LRU Cache using **HashMap and Doubly Linked List**.
+- Supports `get()` and `put()` operations.
+- Maintains recently accessed elements at the front.
+- Automatically removes the least recently used element when capacity is full.
+- Achieves **O(1) average time complexity** for cache operations.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/ef3dcfaf-8e20-4d1c-b7a7-6691faf9c261) and start prompting.
+## 🛠️ Technologies Used
 
-Changes made via Lovable will be committed automatically to this repo.
+- Java
+- HashMap
+- Doubly Linked List
+- Data Structures and Algorithms
 
-**Use your preferred IDE**
+## ⚙️ How It Works
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+1. **HashMap:** Stores keys and references to their corresponding nodes for fast lookup.
+2. **Doubly Linked List:** Maintains the order of recently used elements.
+3. **Most Recently Used (MRU):** Stored near the head of the list.
+4. **Least Recently Used (LRU):** Stored near the tail of the list.
+5. When the cache exceeds its capacity, the least recently used element is removed.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## ⏱️ Time and Space Complexity
 
-Follow these steps:
+| Operation | Complexity |
+|---|---|
+| Get | O(1) average |
+| Put | O(1) average |
+| Remove LRU | O(1) |
+| Space | O(Capacity) |
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+## ▶️ Example
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+**Cache Capacity:** 2
 
-# Step 3: Install the necessary dependencies.
-npm i
+| Operation | Cache State (MRU → LRU) |
+|---|---|
+| `put(1, 100)` | 1 |
+| `put(2, 200)` | 2 → 1 |
+| `get(1)` | 1 → 2 |
+| `put(3, 300)` | 3 → 1 |
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+**Explanation:** When key `3` is inserted, key `2` is removed because it is the least recently used.
 
-**Edit a file directly in GitHub**
+## 🚀 Learning Outcomes
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+- Understanding HashMap operations.
+- Implementing Doubly Linked Lists.
+- Learning cache management techniques.
+- Understanding time and space complexity.
+- Applying data structures to solve real-world problems.
 
-**Use GitHub Codespaces**
+## 👨‍💻 Author
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+**Mohammed Salman**
 
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/ef3dcfaf-8e20-4d1c-b7a7-6691faf9c261) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+- GitHub: https://github.com/Salman-3005
+- LinkedIn: https://www.linkedin.com/in/salman-mohammed-8a782a339/
